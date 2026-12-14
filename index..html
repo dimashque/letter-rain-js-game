@@ -4,9 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./styles/style.css/"
-    <title>Document</title>
+    <title>Letter Rain</title>
 </head>
 <body>
+    <main>
+        <!--Game-start section -->
+        <div id="game-start">
+            <img src="./assets/logo.png" alt="" />
+            <br />
+            <p></p>
+            <button>Start Game</button>
+        </div>
+
+        <!--Game section -->
+        <div id="game-section">
+            <div id="player-info">
+                <div id="lives"></div>
+                <div id="score"></div>
+                <div id="time"></div>
+            </div>
+            <div id="game-screen">
+
+            </div>
+        </div>
+
+        <div id="game-over-screen">
+            <h2>GAME OVER</h2>
+            <p>END SCORE</p>
+            <div id="end-navigation">
+                <button id="restart-btn">Restart</button>
+                <button id="home-btn">Home</button>
+            </div>
+        </div>
+    </main>
+
+
+
+
+
+
     <script type="text/javascript" src="./src/game.js"></script>
     <script type="text/javascript" src="./src/index.js"></script>
     <script type="text/javascript" src="./src/letter.js"></script>
