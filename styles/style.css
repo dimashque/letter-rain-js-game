@@ -20,8 +20,26 @@ body{
 }
 
 #game-section{
-    display: none;
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    padding: 20px 0px;
+    align-items:  center;
+    background-image: url(../assets/background.png);
+    background-size: cover;
 }
+
+
+
+#player-info{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 80%;
+
+}
+
+
 
 #game-over-screen{
     display: none;
