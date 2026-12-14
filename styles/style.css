@@ -1,0 +1,28 @@
+body{
+    padding: 0;
+    text-align: center;
+}
+
+#game-start{
+    padding: 20px 0px;
+    background-image: url(../assets/background.png);
+    background-size: cover;
+}
+
+#game-start p{
+   font-size: 24px; 
+   font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+   color: pink;
+}
+
+.logo{
+    width: 50%;    
+}
+
+#game-section{
+    display: none;
+}
+
+#game-over-screen{
+    display: none;
+}
