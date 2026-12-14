@@ -37,7 +37,7 @@ h2, h1{
 }
 
 #game-section{
-    display: flex;
+    display: none;
     flex-direction: column;
     width: 100vw;
     padding: 20px 0px;
@@ -61,7 +61,7 @@ h2, h1{
 }
 
 #game-over-screen{
-    display: block;
+    display: none;
     background-image: url(../assets/background.png);
     background-size: cover;
 }
