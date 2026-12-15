@@ -13,7 +13,7 @@ class Game{
         this.gameIntervalId;
         this.gameloopFreq = Math.random(1000 / 6);
 
-        this.scoreBar.innerHTML = this.player.score;
+        this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
     }
 
 
@@ -64,7 +64,7 @@ class Game{
                 letter.element.remove(); 
                 this.letterObjects.splice(index, 1);
                 this.player.score++;
-                this.scoreBar.innerHTML = this.player.score;
+                this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
             }
         });
 
