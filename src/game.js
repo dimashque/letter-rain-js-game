@@ -52,4 +52,10 @@ class Game{
         } 
 
     }
+
+    checkPlayerinput(inputLetter){
+        if (this.letterObjects.includes(letter)){
+            //TODO add logic to remove letterObject from DOM
+        }
+    }
 }
