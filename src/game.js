@@ -4,13 +4,16 @@ class Game{
         this.gameSection = document.getElementById("game-section");
         this.gameScreen = document.getElementById("game-screen");
         this.gameOverScreen = document.getElementById("game-over-screen");
-        this.player = null;
+        this.scoreBar = document.getElementById("score");
+        this.player = new Player();
         this.height = 600;
         this.width = 800;
         this.letterObjects = [];
         this.gameIsOver = false;
         this.gameIntervalId;
         this.gameloopFreq = Math.random(1000 / 6);
+
+        this.scoreBar.innerHTML = this.player.score;
     }
 
 
@@ -60,6 +63,8 @@ class Game{
                 // TODO find logic to remove letterObjects from DOM
                 letter.element.remove(); 
                 this.letterObjects.splice(index, 1);
+                this.player.score++;
+                this.scoreBar.innerHTML = this.player.score;
             }
         });
 
