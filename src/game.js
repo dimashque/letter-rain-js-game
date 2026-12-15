@@ -6,7 +6,7 @@ class Game{
         this.gameOverScreen = document.getElementById("game-over-screen");
         this.player = null;
         this.height = 600;
-        this.width = 500;
+        this.width = 800;
         this.letterObjects = [];
         this.gameIsOver = false;
         this.gameIntervalId;
@@ -55,10 +55,11 @@ class Game{
 
     checkPlayerInput(inputLetter){
 
-        this.letterObjects.forEach(letter => {
+        this.letterObjects.forEach((letter, index) => {
             if (letter.letterSig == inputLetter){
                 // TODO find logic to remove letterObjects from DOM
                 letter.element.remove(); 
+                this.letterObjects.splice(index, 1);
             }
         });
 

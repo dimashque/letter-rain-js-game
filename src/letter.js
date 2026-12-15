@@ -28,7 +28,7 @@ class Letter {
     }
 
     move(){
-        this.top += 3;
+        this.top += 1;
         this.updatePosition();
     }
 
