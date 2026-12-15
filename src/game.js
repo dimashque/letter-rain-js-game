@@ -1,0 +1,67 @@
+class Game{
+    constructor(){
+        this.startScreen = document.getElementById("game-start");
+        this.gameSection = document.getElementById("game-section");
+        this.gameScreen = document.getElementById("game-screen");
+        this.gameOverScreen = document.getElementById("game-over-screen");
+        this.player = null;
+        this.height = 600;
+        this.width = 800;
+        this.letterObjects = [];
+        this.gameIsOver = false;
+        this.gameIntervalId;
+        this.gameloopFreq = Math.random(1000 / 6);
+    }
+
+
+    start(){
+        // set the actual game view dimensions
+        this.gameScreen.style.height = `${this.height}px`;
+        this.gameScreen.style.width =  `${this.width}px`;
+        // hide startScreen
+        this.startScreen.style.display = 'none';
+        this.gameSection.style.display = 'flex';
+
+        this.gameIntervalId = setInterval(() => {
+            this.gameloop();
+        }, this.gameloopFreq)
+
+    }
+
+    gameloop(){
+        this.update()
+        if(this.gameIsOver){
+            clearInterval(this.gameIntervalId);
+            //TODO implement showResult here? 
+        }
+    }
+
+    update(){
+
+        this.letterObjects.forEach(letter =>{
+            const newLetter = letter;
+            // move current Letters object 
+            newLetter.move();
+            // TODO : check if reached bottom to remove 
+        });
+
+        //creating new LetterObjects
+        // TODO adjsut after testing
+        if (Math.random() > 0.98 && this.letterObjects.length < 10) {
+            this.letterObjects.push(new Letter(this.gameScreen));
+        } 
+
+    }
+
+    checkPlayerInput(inputLetter){
+
+        this.letterObjects.forEach((letter, index) => {
+            if (letter.letterSig == inputLetter){
+                // TODO find logic to remove letterObjects from DOM
+                letter.element.remove(); 
+                this.letterObjects.splice(index, 1);
+            }
+        });
+
+    }
+}
