@@ -12,12 +12,10 @@ window.onload = function () {
 
 
   function startGame() {
-  const gameStart = document.getElementById("game-start");
-  const gameSection = document.getElementById("game-section");
-  const gameEnd = document.getElementById("game-over-screen");
-  gameStart.style.display = 'none';
-  gameSection.style.display = 'flex';
-  gameEnd.style.display = 'block';
+
+    game = new Game();
+    game.start();
+ 
   }
 
 
