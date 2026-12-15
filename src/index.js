@@ -23,7 +23,6 @@ window.onload = function () {
 
     game.checkPlayerInput(event.key);
 
-
   }
   window.addEventListener('keydown', (e) => handleKeyDown(e))
 };

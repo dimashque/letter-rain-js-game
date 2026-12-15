@@ -47,15 +47,20 @@ class Game{
 
         //creating new LetterObjects
         // TODO adjsut after testing
-        if (Math.random() > 0.98 && this.obstacles.length < 26) {
-            this.letterObjects.push(new Letter(this.gameScreen, letterSig));
+        if (Math.random() > 0.98 && this.letterObjects.length < 10) {
+            this.letterObjects.push(new Letter(this.gameScreen));
         } 
 
     }
 
-    checkPlayerinput(inputLetter){
-        if (this.letterObjects.includes(letter)){
-            //TODO add logic to remove letterObject from DOM
-        }
+    checkPlayerInput(inputLetter){
+
+        this.letterObjects.forEach(letter => {
+            if (letter.letterSig == inputLetter){
+                // TODO find logic to remove letterObjects from DOM
+                letter.element.remove(); 
+            }
+        });
+
     }
 }
