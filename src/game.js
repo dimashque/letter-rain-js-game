@@ -53,18 +53,20 @@ class Game{
             const newLetter = letter;
             // move current Letters object 
             newLetter.move();
-            // TODO : check if reached bottom to remove
+            // check if reached bottom to remove
             if (newLetter.top > this.height){
 
                 newLetter.element.remove();
                 this.letterObjects.splice(index, 1);
                 this.player.lives -=1;
-                console.log(this.player.lives);
+                //console.log(this.player.lives);
                 this.removeHeart();
                 
             }
 
         });
+
+       
 
         if (this.player.lives <= 0 ){
            this.endGame();
@@ -86,12 +88,16 @@ class Game{
                 letter.element.remove(); 
                 this.letterObjects.splice(index, 1);
                 this.player.score++;
+                Letter.speed += 0.02;
                 this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
                 this.keySound.play();
+                
             }
         });
 
     }
+
+
 
     removeHeart(){
 
@@ -114,6 +120,7 @@ class Game{
         this.gameSection.style.display = 'none';
         this.gameOverScreen.style.display = 'block';
         this.endScore.innerHTML = `Your Final Score is: ${this.player.score}`;
+        Letter.speed = 1;
 
 
     }
