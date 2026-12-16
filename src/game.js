@@ -4,13 +4,23 @@ class Game{
         this.gameSection = document.getElementById("game-section");
         this.gameScreen = document.getElementById("game-screen");
         this.gameOverScreen = document.getElementById("game-over-screen");
-        this.player = null;
+        this.livesHearts = document.querySelectorAll(".lives-heart");
+        this.livesBar = document.getElementById("lives-bar");
+        console.log(this.livesHearts);
+        this.scoreBar = document.getElementById("score");
+        this.endScore = document.querySelector("#game-over-screen h2");
+        this.player = new Player();
         this.height = 600;
         this.width = 800;
         this.letterObjects = [];
         this.gameIsOver = false;
         this.gameIntervalId;
-        this.gameloopFreq = Math.random(1000 / 6);
+        this.gameloopFreq = Math.random(1000 /60);
+
+        this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
+
+        //Audio
+        this.keySound = new Audio("./assets/sounds/keySound.wav");
     }
 
 
@@ -21,7 +31,8 @@ class Game{
         // hide startScreen
         this.startScreen.style.display = 'none';
         this.gameSection.style.display = 'flex';
-
+        this.gameOverScreen.style.display = 'none'; 
+        
         this.gameIntervalId = setInterval(() => {
             this.gameloop();
         }, this.gameloopFreq)
@@ -32,22 +43,38 @@ class Game{
         this.update()
         if(this.gameIsOver){
             clearInterval(this.gameIntervalId);
-            //TODO implement showResult here? 
+            
         }
     }
 
     update(){
 
-        this.letterObjects.forEach(letter =>{
+        this.letterObjects.forEach((letter,index) =>{
             const newLetter = letter;
             // move current Letters object 
             newLetter.move();
-            // TODO : check if reached bottom to remove 
+            // check if reached bottom to remove
+            if (newLetter.top > this.height){
+
+                newLetter.element.remove();
+                this.letterObjects.splice(index, 1);
+                this.player.lives -=1;
+                //console.log(this.player.lives);
+                this.removeHeart();
+                
+            }
+
         });
+
+       
+
+        if (this.player.lives <= 0 ){
+           this.endGame();
+        }
 
         //creating new LetterObjects
         // TODO adjsut after testing
-        if (Math.random() > 0.98 && this.letterObjects.length < 10) {
+        if (Math.random() > 0.98 && this.letterObjects.length < 2) {
             this.letterObjects.push(new Letter(this.gameScreen));
         } 
 
@@ -57,11 +84,72 @@ class Game{
 
         this.letterObjects.forEach((letter, index) => {
             if (letter.letterSig == inputLetter){
-                // TODO find logic to remove letterObjects from DOM
-                letter.element.remove(); 
+                letter.element.src = `./assets/pop.gif`;
+                 
                 this.letterObjects.splice(index, 1);
+                this.player.score++;
+                Letter.speed += 0.02;
+                this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
+                this.keySound.play();
+                setTimeout(() =>{
+                    letter.element.remove();
+                },400);
+                
             }
         });
 
+    }
+
+
+
+    removeHeart(){
+
+        const hearts = document.querySelectorAll(".lives-heart")
+        if(hearts.length > 0){
+            hearts[0].remove();
+
+        }
+        
+    }
+
+    endGame(){ 
+        
+        this.letterObjects.forEach(letter => {
+            letter.element.remove();
+        });
+        this.letterObjects = []
+
+        this.gameIsOver = true;
+        this.gameSection.style.display = 'none';
+        this.gameOverScreen.style.display = 'block';
+        this.endScore.innerHTML = `Your Final Score is: ${this.player.score}`;
+        Letter.speed = 1;
+
+
+    }
+
+    restartGame(){    
+        this.start();
+        this.resetGameStat();
+    }
+
+    mainScreen(){
+
+        this.gameOverScreen.style.display = 'none';
+        this.startScreen.style.display = 'block';
+        this.resetGameStat();
+
+    }
+
+    resetGameStat(){
+        this.gameIsOver = false;
+        this.player.lives = 3;
+        this.player.score = 0;
+
+        this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
+        
+        this.livesHearts.forEach(heart =>{
+            this.livesBar.appendChild(heart);
+        });
     }
 }

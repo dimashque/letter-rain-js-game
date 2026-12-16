@@ -1,4 +1,6 @@
 class Letter {
+    static speed = 1;
+
     constructor(gameScreen){
         this.letterSig = this.generateRandomChar();
         
@@ -28,7 +30,7 @@ class Letter {
     }
 
     move(){
-        this.top += 1;
+        this.top += Letter.speed;
         this.updatePosition();
     }
 

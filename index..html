@@ -21,11 +21,11 @@
         <div id="game-section">
             <div id="player-info">
                 <div id="lives-bar">
-                    <img src="./assets/heart.png" class="lives">
-                    <img src="./assets/heart.png" class="lives">
-                    <img src="./assets/heart.png" class="lives">
+                    <img src="./assets/heart.png" class="lives-heart">
+                    <img src="./assets/heart.png" class="lives-heart">
+                    <img src="./assets/heart.png" class="lives-heart">
                 </div>
-                <div id="score"><h2>Score: 0</h2></div>
+                <div><h2 id="score"></h2></div>
                 <div id="time"><h2>02:00</h2></div>
             </div>
             <div id="game-screen">
@@ -35,7 +35,7 @@
 
         <div id="game-over-screen">
             <h1>GAME OVER</h1>
-            <h2>END SCORE</h2>
+            <h2></h2>
             <div id="end-navigation">
                 <button id="restart-btn">Restart</button>
                 <button id="home-btn">Home</button>
@@ -50,6 +50,7 @@
 
     <script type="text/javascript" src="./src/game.js"></script>
     <script type="text/javascript" src="./src/index.js"></script>
+    <script type="text/javascript" src="./src/player.js"></script>
     <script type="text/javascript" src="./src/letter.js"></script>
 </body>
 </html>

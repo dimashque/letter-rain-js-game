@@ -8,13 +8,24 @@ window.onload = function () {
     startGame();
   });
 
-  let game;
+  let game = new Game()
+  const mainSound = new Audio("./assets/sounds/main.mp3");
+  mainSound.loop = true;
+  mainSound.play();
 
 
   function startGame() {
 
-    game = new Game();
+   // game = new Game();
     game.start();
+
+    window.addEventListener('keydown', (e) => handleKeyDown(e))
+    restartButton.addEventListener("click", () =>{
+      game.restartGame();
+    });
+    homeButton.addEventListener("click", () =>{
+      game.mainScreen();
+    })    
  
   }
 
@@ -24,5 +35,5 @@ window.onload = function () {
     game.checkPlayerInput(event.key);
 
   }
-  window.addEventListener('keydown', (e) => handleKeyDown(e))
+ 
 };
