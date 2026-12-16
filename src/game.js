@@ -84,13 +84,16 @@ class Game{
 
         this.letterObjects.forEach((letter, index) => {
             if (letter.letterSig == inputLetter){
-                
-                letter.element.remove(); 
+                letter.element.src = `./assets/pop.gif`;
+                 
                 this.letterObjects.splice(index, 1);
                 this.player.score++;
                 Letter.speed += 0.02;
                 this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
                 this.keySound.play();
+                setTimeout(() =>{
+                    letter.element.remove();
+                },400);
                 
             }
         });
