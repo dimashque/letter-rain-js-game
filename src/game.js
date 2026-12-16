@@ -101,15 +101,12 @@ class Game{
     }
 
 
-
     removeHeart(){
 
         const hearts = document.querySelectorAll(".lives-heart")
         if(hearts.length > 0){
             hearts[0].remove();
-
-        }
-        
+        }        
     }
 
     endGame(){ 
