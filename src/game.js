@@ -82,7 +82,7 @@ class Game{
 
         this.letterObjects.forEach((letter, index) => {
             if (letter.letterSig == inputLetter){
-                // TODO find logic to remove letterObjects from DOM
+                
                 letter.element.remove(); 
                 this.letterObjects.splice(index, 1);
                 this.player.score++;
@@ -118,9 +118,7 @@ class Game{
 
     }
 
-    restartGame(){
-
-        
+    restartGame(){    
         this.start();
         this.resetGameStat();
     }
@@ -129,7 +127,7 @@ class Game{
 
         this.gameOverScreen.style.display = 'none';
         this.startScreen.style.display = 'block';
-       this.resetGameStat();
+        this.resetGameStat();
 
     }
 
