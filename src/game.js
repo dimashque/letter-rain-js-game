@@ -15,7 +15,7 @@ class Game{
         this.letterObjects = [];
         this.gameIsOver = false;
         this.gameIntervalId;
-        this.gameloopFreq = Math.random(1000 /60);
+        this.gameloopFreq = Math.round(1000 /60);
 
         this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
 
@@ -74,7 +74,7 @@ class Game{
 
         //creating new LetterObjects
         // TODO adjsut after testing
-        if (Math.random() > 0.98 && this.letterObjects.length < 2) {
+        if (Math.random() > 0.85 && this.letterObjects.length < 2) {
             this.letterObjects.push(new Letter(this.gameScreen));
         } 
 
@@ -89,6 +89,7 @@ class Game{
                 this.letterObjects.splice(index, 1);
                 this.player.score++;
                 Letter.speed += 0.02;
+                console.log(Letter.speed);
                 this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
                 this.keySound.play();
                 setTimeout(() =>{
@@ -120,7 +121,7 @@ class Game{
         this.gameSection.style.display = 'none';
         this.gameOverScreen.style.display = 'block';
         this.endScore.innerHTML = `Your Final Score is: ${this.player.score}`;
-        Letter.speed = 1;
+        Letter.speed = 2.2;
 
 
     }
