@@ -1,5 +1,5 @@
 class Letter {
-    static speed = 1;
+    static speed = 2.2;
 
     constructor(gameScreen){
         this.letterSig = this.generateRandomChar();
