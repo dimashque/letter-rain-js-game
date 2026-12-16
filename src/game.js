@@ -18,6 +18,9 @@ class Game{
         this.gameloopFreq = Math.random(1000 /60);
 
         this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
+
+        //Audio
+        this.keySound = new Audio("./assets/sounds/keySound.wav");
     }
 
 
@@ -84,6 +87,7 @@ class Game{
                 this.letterObjects.splice(index, 1);
                 this.player.score++;
                 this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
+                this.keySound.play();
             }
         });
 

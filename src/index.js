@@ -9,6 +9,9 @@ window.onload = function () {
   });
 
   let game = new Game()
+  const mainSound = new Audio("./assets/sounds/main.mp3");
+  mainSound.loop = true;
+  mainSound.play();
 
 
   function startGame() {
