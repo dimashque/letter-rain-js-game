@@ -41,16 +41,30 @@ class Game{
 
     update(){
 
-        this.letterObjects.forEach(letter =>{
+        this.letterObjects.forEach((letter,index) =>{
             const newLetter = letter;
             // move current Letters object 
             newLetter.move();
-            // TODO : check if reached bottom to remove 
+            // TODO : check if reached bottom to remove
+            if (newLetter.top > this.height){
+
+                newLetter.element.remove();
+                this.letterObjects.splice(index, 1);
+                this.player.lives -=1;
+                console.log(this.player.lives);
+                this.removeHeart();
+                
+            }
+
         });
+
+        if (this.player.lives <= 0 ){
+           this.endGame();
+        }
 
         //creating new LetterObjects
         // TODO adjsut after testing
-        if (Math.random() > 0.98 && this.letterObjects.length < 10) {
+        if (Math.random() > 0.98 && this.letterObjects.length < 2) {
             this.letterObjects.push(new Letter(this.gameScreen));
         } 
 
@@ -67,6 +81,22 @@ class Game{
                 this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
             }
         });
+
+    }
+
+    removeHeart(){
+
+        const hearts = document.querySelectorAll(".lives-heart")
+        if(hearts.length > 0){
+            hearts[0].remove();
+
+        }
+        
+    }
+
+    endGame(){ 
+        
+        //alert("Game Over")
 
     }
 }
