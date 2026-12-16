@@ -4,14 +4,18 @@ class Game{
         this.gameSection = document.getElementById("game-section");
         this.gameScreen = document.getElementById("game-screen");
         this.gameOverScreen = document.getElementById("game-over-screen");
+        this.livesHearts = document.querySelectorAll(".lives-heart");
+        this.livesBar = document.getElementById("lives-bar");
+        console.log(this.livesHearts);
         this.scoreBar = document.getElementById("score");
+        this.endScore = document.querySelector("#game-over-screen h2");
         this.player = new Player();
         this.height = 600;
         this.width = 800;
         this.letterObjects = [];
         this.gameIsOver = false;
         this.gameIntervalId;
-        this.gameloopFreq = Math.random(1000 / 6);
+        this.gameloopFreq = Math.random(1000 /60);
 
         this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
     }
@@ -24,7 +28,8 @@ class Game{
         // hide startScreen
         this.startScreen.style.display = 'none';
         this.gameSection.style.display = 'flex';
-
+        this.gameOverScreen.style.display = 'none'; 
+        
         this.gameIntervalId = setInterval(() => {
             this.gameloop();
         }, this.gameloopFreq)
@@ -35,7 +40,7 @@ class Game{
         this.update()
         if(this.gameIsOver){
             clearInterval(this.gameIntervalId);
-            //TODO implement showResult here? 
+            
         }
     }
 
@@ -99,11 +104,40 @@ class Game{
         this.letterObjects.forEach(letter => {
             letter.element.remove();
         });
+        this.letterObjects = []
 
         this.gameIsOver = true;
         this.gameSection.style.display = 'none';
         this.gameOverScreen.style.display = 'block';
+        this.endScore.innerHTML = `Your Final Score is: ${this.player.score}`;
 
 
+    }
+
+    restartGame(){
+
+        
+        this.start();
+        this.resetGameStat();
+    }
+
+    mainScreen(){
+
+        this.gameOverScreen.style.display = 'none';
+        this.startScreen.style.display = 'block';
+       this.resetGameStat();
+
+    }
+
+    resetGameStat(){
+        this.gameIsOver = false;
+        this.player.lives = 3;
+        this.player.score = 0;
+
+        this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
+        
+        this.livesHearts.forEach(heart =>{
+            this.livesBar.appendChild(heart);
+        });
     }
 }

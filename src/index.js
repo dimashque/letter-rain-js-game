@@ -8,13 +8,21 @@ window.onload = function () {
     startGame();
   });
 
-  let game;
+  let game = new Game()
 
 
   function startGame() {
 
-    game = new Game();
+   // game = new Game();
     game.start();
+
+    window.addEventListener('keydown', (e) => handleKeyDown(e))
+    restartButton.addEventListener("click", () =>{
+      game.restartGame();
+    });
+    homeButton.addEventListener("click", () =>{
+      game.mainScreen();
+    })    
  
   }
 
@@ -24,5 +32,5 @@ window.onload = function () {
     game.checkPlayerInput(event.key);
 
   }
-  window.addEventListener('keydown', (e) => handleKeyDown(e))
+ 
 };
