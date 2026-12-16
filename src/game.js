@@ -96,7 +96,14 @@ class Game{
 
     endGame(){ 
         
-        //alert("Game Over")
+        this.letterObjects.forEach(letter => {
+            letter.element.remove();
+        });
+
+        this.gameIsOver = true;
+        this.gameSection.style.display = 'none';
+        this.gameOverScreen.style.display = 'block';
+
 
     }
 }
