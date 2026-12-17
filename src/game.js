@@ -6,9 +6,10 @@ class Game{
         this.gameOverScreen = document.getElementById("game-over-screen");
         this.livesHearts = document.querySelectorAll(".lives-heart");
         this.livesBar = document.getElementById("lives-bar");
+        this.gameDurationBar = document.getElementById("game-duration");
         console.log(this.livesHearts);
         this.scoreBar = document.getElementById("score");
-        this.endScore = document.querySelector("#game-over-screen h2");
+        this.endScore = document.querySelector("#end-score");
         this.player = new Player();
         this.height = 600;
         this.width = 800;
@@ -16,6 +17,10 @@ class Game{
         this.gameIsOver = false;
         this.gameIntervalId;
         this.gameloopFreq = Math.round(1000 /60);
+
+        //Timing
+        this.gameStartTime;
+        this.gameDuration;
 
         this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
 
@@ -31,7 +36,10 @@ class Game{
         // hide startScreen
         this.startScreen.style.display = 'none';
         this.gameSection.style.display = 'flex';
-        this.gameOverScreen.style.display = 'none'; 
+        this.gameOverScreen.style.display = 'none';
+        
+        //set start Time
+        this.gameStartTime = Date.now();
         
         this.gameIntervalId = setInterval(() => {
             this.gameloop();
@@ -111,31 +119,38 @@ class Game{
     }
 
     endGame(){ 
+
+        if(this.gameIsOver) return;
+
+        this.gameIsOver = true;
         
         this.letterObjects.forEach(letter => {
             letter.element.remove();
         });
         this.letterObjects = []
 
-        this.gameIsOver = true;
+        
         this.gameSection.style.display = 'none';
         this.gameOverScreen.style.display = 'block';
         this.endScore.innerHTML = `Your Final Score is: ${this.player.score}`;
+        this.gameDuration = Math.floor((Date.now() - this.gameStartTime ) / 1000);
+        this.gameDurationBar.innerText = `Your Survived ${this.gameDuration} seconds`;
         Letter.speed = 2.2;
 
 
     }
 
-    restartGame(){    
+    restartGame(){  
+        this.resetGameStat();  
         this.start();
-        this.resetGameStat();
+        
     }
 
     mainScreen(){
-
+        this.resetGameStat();
         this.gameOverScreen.style.display = 'none';
         this.startScreen.style.display = 'block';
-        this.resetGameStat();
+        
 
     }
 
