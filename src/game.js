@@ -118,34 +118,7 @@ class Game{
                 setTimeout(() =>{
                     letter.element.remove();
                 },400);
-                 
-                
-                
-                
-                
-               
-                
 
-
-       /* this.letterObjects.findIndex((letter, index) => {
-            if (letter.letterSig == inputLetter){
-                letter.element.src = `./assets/pop.gif`;
-                 
-                this.letterObjects.splice(index, 1);
-                this.player.score++;
-                this.player.correctKeysCount++;
-                Letter.speed += 0.02;
-                console.log(Letter.speed);
-                this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
-                this.keySound.play();
-                setTimeout(() =>{
-                    letter.element.remove();
-                },400);
-                
-            }else{
-                this.player.wrongKeysCount++;
-            }
-        }); */
 
     }
 
