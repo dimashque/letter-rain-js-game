@@ -46,6 +46,9 @@ class Game{
         
         //set start Time
         this.gameStartTime = Date.now();
+
+        //Set letter Speed to be sure 
+        Letter.speed = 2.2;
         
         this.gameIntervalId = setInterval(() => {
             this.gameloop();
@@ -185,7 +188,7 @@ class Game{
         this.player.lives = 3;
         this.player.score = 0;
         this.player.correctKeysCount = 0;
-        this.player.wrongKeysCount - 0;
+        this.player.wrongKeysCount = 0;
         // reset score elment
         this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
         // reset heart img element
