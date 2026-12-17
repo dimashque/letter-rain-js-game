@@ -1,15 +1,21 @@
 class Game{
     constructor(){
+        // game States Screens
         this.startScreen = document.getElementById("game-start");
         this.gameSection = document.getElementById("game-section");
         this.gameScreen = document.getElementById("game-screen");
         this.gameOverScreen = document.getElementById("game-over-screen");
+        // Player Info Bar
         this.livesHearts = document.querySelectorAll(".lives-heart");
-        this.livesBar = document.getElementById("lives-bar");
-        this.gameDurationBar = document.getElementById("game-duration");
-        console.log(this.livesHearts);
+        this.livesBar = document.getElementById("lives-bar");                
         this.scoreBar = document.getElementById("score");
+        // Score Table
+        this.wrongKeysTD = document.getElementById("wrong-keys");
+        this.accuracyTD = document.getElementById("accuracy");
+        this.succesRateTD = document.getElementById("success-rate");
+        this.gameDurationBar = document.getElementById("game-duration");
         this.endScore = document.querySelector("#end-score");
+
         this.player = new Player();
         this.height = 600;
         this.width = 800;
@@ -132,13 +138,29 @@ class Game{
         });
         this.letterObjects = []
 
-        
+        this.showPlayerResult();
         this.gameSection.style.display = 'none';
         this.gameOverScreen.style.display = 'block';
-        this.endScore.innerHTML = `Your Final Score is: ${this.player.score}`;
-        this.gameDuration = Math.floor((Date.now() - this.gameStartTime ) / 1000);
-        this.gameDurationBar.innerText = `Your Survived ${this.gameDuration} seconds`;
+
         Letter.speed = 2.2;
+
+
+    }
+    showPlayerResult(){
+        // set player score
+        this.endScore.innerHTML = this.player.score;
+        //set player wrong keystroks
+        this.wrongKeysTD.innerHTML = this.player.wrongKeysCount;
+        // calculate and set survived Time
+        this.gameDuration = Math.floor((Date.now() - this.gameStartTime ) / 1000);
+        this.gameDurationBar.innerHTML = `${this.gameDuration} seconds`;
+        //calculate and set Accuracy 
+        // +3 letter that reach bottom
+        this.accuracyTD.innerHTML = `${ Math.round((this.player.score / (this.player.score + this.player.wrongKeysCount + 3)) * 100)}%`;
+        // calculate and set success typing rate
+        this.succesRateTD.innerHTML = `${Math.ceil( this.player.score / (this.player.wrongKeysCount + 3) )} letters/seconds`
+
+
 
 
     }
@@ -158,16 +180,19 @@ class Game{
     }
 
     resetGameStat(){
+        //reset game and player props
         this.gameIsOver = false;
         this.player.lives = 3;
         this.player.score = 0;
         this.player.correctKeysCount = 0;
         this.player.wrongKeysCount - 0;
-
+        // reset score elment
         this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
-        
+        // reset heart img element
         this.livesHearts.forEach(heart =>{
             this.livesBar.appendChild(heart);
         });
+
+        //reset score Table elements
     }
 }
