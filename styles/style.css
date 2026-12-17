@@ -1,67 +1,174 @@
-body{
+
+* {
+    margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+ /* set general styling and fonts */
+body {
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', sans-serif;
     text-align: center;
+    background: #24132f;
+    color: white;
 }
 
-body button {
-  font-size: 18px;
-  background-color: pink;
-  color: purple;
-  padding: 20px 40px;
-  margin-left: 20px;
-  border: 0;
-  box-shadow: 0;
-  border-radius: 5px;
-  margin-bottom: 20px;
+/* Buttons Styling  */
+
+button {
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #ff9acb, #d86bba);
+    color: #43134d;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #9c478c;
+    transition: all 0.2s ease;
 }
 
-h2, h1{
-    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif    ;
-    color: pink;
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #9c478c;
+    
 }
 
-#game-start{
-    padding: 20px 0px;
-    background-image: url(../assets/background.png);
-    background-size: cover;
+
+
+/* HEADINGS */
+
+h1, h2 {
+    font-family: 'Trebuchet MS', sans-serif;
+    color: #ffb6dc;
 }
 
-#game-start p{
-   font-size: 24px; 
-   font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-   color: pink;
+/* START SCREEN */
+
+#game-start {
+    min-height: 100vh;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        linear-gradient(rgba(35, 15, 50, 0.5),
+        rgba(35, 15, 50, 0.7)),
+        url("../assets/background.png") center/cover;
 }
 
-.logo{
-    width: 50%;    
+.logo {
+    width: min(80%, 550px);
+    margin-bottom: 20px;
+    filter: drop-shadow(0 8px 15px rgba(0,0,0,0.4));
 }
 
-#game-section{
+#game-start p {
+    font-size: clamp(18px, 3vw, 25px);
+    font-weight: bold;
+    color: #ffe0f0;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 5px #43134d;
+}
+
+/* GAME SECTION */
+
+#game-section {
     display: none;
     flex-direction: column;
-    width: 100vw;
-    padding: 20px 0px;
-    align-items:  center;
-    background-image: url(../assets/background.png);
-    background-size: cover;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 25px 15px;
+    background:
+        linear-gradient(rgba(35, 15, 50, 0.65),
+        rgba(35, 15, 50, 0.65)),
+        url("../assets/background.png") center/cover;
 }
 
-#player-info{
+/* Player Info Bar */
+
+#player-info {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    width: 80%;
+    width: min(90%, 700px);
+    padding: 15px 25px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid rgba(255, 182, 220, 0.5);
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
 }
 
+#lives-bar {
+    display: flex;
+    gap: 8px;
+}
 
+.lives-heart {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+}
 
-#game-screen{
+#player-info h2 {
+    font-size: clamp(17px, 3vw, 25px);
+    text-shadow: 0 2px 5px #43134d;
+}
+
+/* Actual Game Screen  */
+
+#game-screen {
     position: relative;
+    width: min(90vw, 700px);
+    height: min(65vh, 550px);
+    min-height: 350px;
     overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.12);
+    border: 3px solid #ffb6dc;
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 20px rgba(255, 105, 180, 0.25),
+        inset 0 0 25px rgba(255,255,255,0.08);
 }
 
-#game-over-screen{
+/* Game over Screen */
+
+#game-over-screen {
     display: none;
-    background-image: url(../assets/background.png);
-    background-size: cover;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    padding: 30px;
+    background:
+        linear-gradient(rgba(35, 15, 50, 0.6),
+        rgba(35, 15, 50, 0.8)),
+        url("../assets/background.png") center/cover;
 }
+
+#game-over-screen h1 {
+    font-size: clamp(40px, 8vw, 70px);
+    color: #ff8fc9;
+    text-shadow: 0 5px 15px rgba(255, 105, 180, 0.5);
+}
+
+#game-over-screen h2 {
+    font-size: 28px;
+}
+
+#end-navigation {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+
+
