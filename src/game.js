@@ -99,7 +99,35 @@ class Game{
 
     checkPlayerInput(inputLetter){
 
-        this.letterObjects.forEach((letter, index) => {
+        const letterIndex = this.letterObjects.findIndex(letter => letter.letterSig === inputLetter);
+
+        if (letterIndex === -1 ){
+            this.player.wrongKeysCount++;
+            return;
+        }
+
+        const letter = this.letterObjects[letterIndex];
+
+              letter.element.src = `./assets/pop.gif`;
+              this.letterObjects.splice(letterIndex, 1);
+              this.player.score++;
+              this.player.correctKeysCount++;
+              Letter.speed += 0.02;
+              this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
+                this.keySound.play();
+                setTimeout(() =>{
+                    letter.element.remove();
+                },400);
+                 
+                
+                
+                
+                
+               
+                
+
+
+       /* this.letterObjects.findIndex((letter, index) => {
             if (letter.letterSig == inputLetter){
                 letter.element.src = `./assets/pop.gif`;
                  
@@ -117,7 +145,7 @@ class Game{
             }else{
                 this.player.wrongKeysCount++;
             }
-        });
+        }); */
 
     }
 
