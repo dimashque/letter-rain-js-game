@@ -18,7 +18,7 @@ body {
 button {
     font-size: 18px;
     font-weight: bold;
-    background: linear-gradient(135deg, #ff9acb, #d86bba);
+    background:  #d86bba;
     color: #43134d;
     padding: 15px 40px;
     border: none;
@@ -52,20 +52,17 @@ h1, h2 {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background:
-        linear-gradient(rgba(35, 15, 50, 0.5),
-        rgba(35, 15, 50, 0.7)),
-        url("../assets/background.png") center/cover;
+    background: url("../assets/background.png") center/cover;
 }
 
 .logo {
     width: min(80%, 550px);
     margin-bottom: 20px;
-    filter: drop-shadow(0 8px 15px rgba(0,0,0,0.4));
+    
 }
 
 #game-start p {
-    font-size: clamp(18px, 3vw, 25px);
+    font-size: 18px;
     font-weight: bold;
     color: #ffe0f0;
     margin-bottom: 25px;
@@ -81,10 +78,7 @@ h1, h2 {
     justify-content: center;
     min-height: 100vh;
     padding: 25px 15px;
-    background:
-        linear-gradient(rgba(35, 15, 50, 0.65),
-        rgba(35, 15, 50, 0.65)),
-        url("../assets/background.png") center/cover;
+    background: url("../assets/background.png") center/cover;
 }
 
 /* Player Info Bar */
@@ -99,7 +93,7 @@ h1, h2 {
     background: rgba(255, 255, 255, 0.12);
     border: 2px solid rgba(255, 182, 220, 0.5);
     border-radius: 15px;
-    backdrop-filter: blur(8px);
+    
 }
 
 #lives-bar {
@@ -111,11 +105,11 @@ h1, h2 {
     width: 30px;
     height: 30px;
     object-fit: contain;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+    
 }
 
 #player-info h2 {
-    font-size: clamp(17px, 3vw, 25px);
+    font-size: 25px ;
     text-shadow: 0 2px 5px #43134d;
 }
 
@@ -147,14 +141,11 @@ h1, h2 {
     align-items: center;
     gap: 25px;
     padding: 30px;
-    background:
-        linear-gradient(rgba(35, 15, 50, 0.6),
-        rgba(35, 15, 50, 0.8)),
-        url("../assets/background.png") center/cover;
+    background: url("../assets/background.png") center/cover;
 }
 
 #game-over-screen h1 {
-    font-size: clamp(40px, 8vw, 70px);
+    font-size: 70px;
     color: #ff8fc9;
     text-shadow: 0 5px 15px rgba(255, 105, 180, 0.5);
 }
@@ -168,6 +159,20 @@ h1, h2 {
     gap: 15px;
     flex-wrap: wrap;
     justify-content: center;
+}
+table, th, td{
+
+    padding: 10px;
+
+    border: 2px solid rgba(255, 182, 220);
+    border-radius: 15px;
+
+}
+
+thead th{
+    border: none;
+    font-size: 24px;
+    
 }
 
 

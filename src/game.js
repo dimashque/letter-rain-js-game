@@ -140,7 +140,7 @@ class Game{
 
         this.showPlayerResult();
         this.gameSection.style.display = 'none';
-        this.gameOverScreen.style.display = 'block';
+        this.gameOverScreen.style.display = 'flex';
 
         Letter.speed = 2.2;
 
