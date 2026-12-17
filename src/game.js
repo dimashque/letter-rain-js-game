@@ -96,6 +96,7 @@ class Game{
                  
                 this.letterObjects.splice(index, 1);
                 this.player.score++;
+                this.player.correctKeysCount++;
                 Letter.speed += 0.02;
                 console.log(Letter.speed);
                 this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
@@ -104,6 +105,8 @@ class Game{
                     letter.element.remove();
                 },400);
                 
+            }else{
+                this.player.wrongKeysCount++;
             }
         });
 
@@ -158,6 +161,8 @@ class Game{
         this.gameIsOver = false;
         this.player.lives = 3;
         this.player.score = 0;
+        this.player.correctKeysCount = 0;
+        this.player.wrongKeysCount - 0;
 
         this.scoreBar.innerHTML = `SCORE: ${this.player.score}`;
         
