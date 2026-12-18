@@ -1,6 +1,14 @@
+/**
+ * Represents one letter that falls through the game screen.
+ */
 class Letter {
+    /** @type {number} Shared downward movement speed for letter instances. */
     static speed = 2.2;
 
+    /**
+     * Creates a random letter and adds its image element to the game screen.
+     * @param {HTMLElement} gameScreen - Element that contains falling letters.
+     */
     constructor(gameScreen){
         this.letterSig = this.generateRandomChar();
         
@@ -25,15 +33,27 @@ class Letter {
         this.gameScreen.appendChild(this.element);
     }
 
+    /**
+     * Applies the letter's current vertical position to its DOM element.
+     * @returns {void}
+     */
     updatePosition(){
         this.element.style.top = `${this.top}px`;
     }
 
+    /**
+     * Moves the letter down by the shared Letter speed.
+     * @returns {void}
+     */
     move(){
         this.top += Letter.speed;
         this.updatePosition();
     }
 
+    /**
+     * Generates a random lowercase letter.
+     * @returns {string} A single lowercase alphabetic character.
+     */
     generateRandomChar(){
 
         const characters = "abcdefghijklmnopqrstuvwxyz"
