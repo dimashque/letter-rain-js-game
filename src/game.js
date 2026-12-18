@@ -1,4 +1,10 @@
+/**
+ * Coordinates game state, UI, falling letters, player input, and results.
+ */
 class Game{
+    /**
+     * Initializes game elements and creates the player and game state.
+     */
     constructor(){
         // game States Screens
         this.startScreen = document.getElementById("game-start");
@@ -35,6 +41,10 @@ class Game{
     }
 
 
+    /**
+     * Switches to the game view and starts the game loop.
+     * @returns {void}
+     */
     start(){
         // set the actual game view dimensions
         this.gameScreen.style.height = `${this.height}px`;
@@ -56,6 +66,10 @@ class Game{
 
     }
 
+    /**
+     * Runs one game-loop update and stops the interval when the game ends.
+     * @returns {void}
+     */
     gameloop(){
         this.update()
         if(this.gameIsOver){
@@ -64,6 +78,11 @@ class Game{
         }
     }
 
+    /**
+     * Moves letters, handles missed letters and lives, ends the game when needed,
+     * and occasionally creates a new letter.
+     * @returns {void}
+     */
     update(){
 
         this.letterObjects.forEach((letter,index) =>{
@@ -97,6 +116,11 @@ class Game{
 
     }
 
+    /**
+     * Checks typed input against active letters and updates player statistics.
+     * @param {string} inputLetter - Key value received from the keyboard event.
+     * @returns {void}
+     */
     checkPlayerInput(inputLetter){
 
         const letterIndex = this.letterObjects.findIndex(letter => letter.letterSig === inputLetter);
@@ -123,6 +147,10 @@ class Game{
     }
 
 
+    /**
+     * Removes one heart from the lives bar.
+     * @returns {void}
+     */
     removeHeart(){
 
         const hearts = document.querySelectorAll(".lives-heart")
@@ -131,6 +159,10 @@ class Game{
         }        
     }
 
+    /**
+     * Ends the active game and shows the results screen.
+     * @returns {void}
+     */
     endGame(){ 
 
         if(this.gameIsOver) return;
@@ -150,6 +182,10 @@ class Game{
 
 
     }
+    /**
+     * Calculates and displays the player's end-of-game statistics.
+     * @returns {void}
+     */
     showPlayerResult(){
         // set player score
         this.endScore.innerHTML = this.player.score;
@@ -169,12 +205,20 @@ class Game{
 
     }
 
+    /**
+     * Restores game statistics and starts a fresh game.
+     * @returns {void}
+     */
     restartGame(){  
         this.resetGameStat();  
         this.start();
         
     }
 
+    /**
+     * Shows the start screen and resets the game state.
+     * @returns {void}
+     */
     mainScreen(){
         this.resetGameStat();
         this.gameOverScreen.style.display = 'none';
@@ -183,6 +227,10 @@ class Game{
 
     }
 
+    /**
+     * Resets player statistics and resets visible player UI elements.
+     * @returns {void}
+     */
     resetGameStat(){
         //reset game and player props
         this.gameIsOver = false;
